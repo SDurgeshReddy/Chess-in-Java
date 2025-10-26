@@ -1,0 +1,39 @@
+public class ChessBoard {
+    public static void main(String[] args) {
+        char[][] board = new char[8][8];
+
+        initializeBoard(board);
+        printBoard(board);
+    }
+
+    // Initialize chess pieces on the board
+    public static void initializeBoard(char[][] board) {
+        // Black pieces
+        board[0] = new char[]{'r', 'n', 'b', 'q', 'k', 'b', 'n', 'r'};
+        board[1] = new char[]{'p', 'p', 'p', 'p', 'p', 'p', 'p', 'p'};
+
+        // Empty squares
+        for (int i = 2; i < 6; i++) {
+            for (int j = 0; j < 8; j++) {
+                board[i][j] = '.';
+            }
+        }
+
+        // White pieces
+        board[6] = new char[]{'P', 'P', 'P', 'P', 'P', 'P', 'P', 'P'};
+        board[7] = new char[]{'R', 'N', 'B', 'Q', 'K', 'B', 'N', 'R'};
+    }
+
+    // Display the chess board
+    public static void printBoard(char[][] board) {
+        System.out.println("  a b c d e f g h");
+        for (int i = 0; i < 8; i++) {
+            System.out.print((8 - i) + " ");
+            for (int j = 0; j < 8; j++) {
+                System.out.print(board[i][j] + " ");
+            }
+            System.out.println((8 - i));
+        }
+        System.out.println("  a b c d e f g h");
+    }
+}
